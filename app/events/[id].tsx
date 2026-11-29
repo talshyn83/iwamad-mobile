@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ChatPanel } from '../../src/components/ChatPanel';
 import { HolidayNote } from '../../src/components/HolidayNote';
 import { useEvents } from '../../src/hooks/useEvents';
 
@@ -45,7 +46,11 @@ export default function EventDetailScreen() {
   );
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+    >
       <Text style={styles.title}>{event.title}</Text>
 
       <Text style={styles.meta}>{event.date}</Text>
@@ -57,18 +62,23 @@ export default function EventDetailScreen() {
         </Text>
       ))}
 
+      <ChatPanel eventId={event.id} eventTitle={event.title} />
+
       <Pressable onPress={() => router.back()} style={styles.button}>
         <Text style={styles.buttonText}>Back</Text>
       </Pressable>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 20,
     backgroundColor: '#fff',
+  },
+  content: {
+    padding: 20,
+    paddingBottom: 40,
   },
   center: {
     flex: 1,
