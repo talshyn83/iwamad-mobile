@@ -16,6 +16,13 @@ export default function HomeScreen() {
       >
         <Text style={styles.buttonText}>Browse Events</Text>
       </Pressable>
+
+      <Pressable
+        onPress={() => router.push('/account')}
+        style={[styles.button, styles.secondaryButton]}
+      >
+        <Text style={styles.secondaryButtonText}>Account</Text>
+      </Pressable>
     </View>
   );
 }
@@ -46,6 +53,17 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  secondaryButton: {
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: '#0a7ea4',
+    marginTop: 12,
+  },
+  secondaryButtonText: {
+    color: '#0a7ea4',
     fontSize: 16,
     fontWeight: '600',
   },
