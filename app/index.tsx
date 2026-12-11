@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSavedIds } from '../src/hooks/useSavedIds';
-
+const broken: number = 'text';
 export default function HomeScreen() {
   const { savedIds } = useSavedIds();
 
